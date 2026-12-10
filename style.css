@@ -320,6 +320,12 @@ input[readonly] {
     font-weight: 600;
 }
 
+.costos input,
+.visita-costo input {
+    pointer-events: none;
+    user-select: none;
+}
+
 .costo-base {
     margin: 7px 0 12px;
     color: var(--navy);
