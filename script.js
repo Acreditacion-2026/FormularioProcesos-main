@@ -21,6 +21,7 @@ const resumenAplicacion = document.getElementById("resumen-aplicacion");
 const resumenRevision = document.getElementById("resumen-revision");
 const resumenVisita = document.getElementById("resumen-visita");
 const resumenVisitaSubtotal = document.getElementById("resumen-visita-subtotal");
+const costoSedes = document.getElementById("costo-sedes");
 const costosBasePorTipo = {
     "nuevo-programa": "$400.00",
     "nueva-sede": "$750.00",
@@ -48,14 +49,14 @@ function actualizarCostosTotales() {
     resumenRevision.textContent = costoEtapa2.value;
     resumenVisita.textContent = costoVisita.value;
     resumenVisitaSubtotal.textContent = costoVisita.value;
-    totalDolares.value = `$ ${total.toLocaleString("en-US", {
+    totalDolares.value = total.toLocaleString("en-US", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
-    })}`;
-    totalSoles.value = `S/ ${(total * tipoCambioActual).toLocaleString("en-US", {
+    });
+    totalSoles.value = (total * tipoCambioActual).toLocaleString("en-US", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
-    })}`;
+    });
 }
 
 function actualizarOpcionesCantidad() {
@@ -110,6 +111,11 @@ function actualizarCostoEtapa1() {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
     })}`;
+    const costoSedesActual = sedes.querySelectorAll('input[type="checkbox"]:checked:not(#sede-distancia)').length * 750;
+    costoSedes.textContent = `$ ${costoSedesActual.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    })}`;
     actualizarCostosTotales();
 }
 
@@ -126,7 +132,13 @@ function actualizarCostoEtapa2() {
 }
 
 function actualizarCostoCursosPorNivel() {
-    if (proceso.value !== "mayor") return;
+    if (proceso.value !== "mayor" || !nivelAcademico2.value) {
+        costoBase2.value = costoBase2.defaultValue;
+        costoCursos.value = costoCursos.defaultValue;
+        costoRevision.value = costoRevision.defaultValue;
+        actualizarCostoEtapa2();
+        return;
+    }
 
     const costoBasePorNivel = nivelAcademico2.value === "doctorado" ? 1600 : 1000;
     costoBase2.value = `$${costoBasePorNivel.toLocaleString("en-US", {
@@ -153,14 +165,15 @@ proceso.addEventListener("change", () => {
     costoBase.textContent = "";
     costoEtapa1.value = costoEtapa1.defaultValue;
     codigoProceso.textContent = proceso.value === "mayor"
-        ? "El proceso toma aproximadamente 11 meses."
+        ? "Mayor al 20%: Este proceso comprende las 3 Etapas, y toma aproximadamente 11 meses. El tipo y porcentaje de cambio curricular determinan los componentes del costo."
         : proceso.value === "menor"
-            ? "El proceso toma aproximadamente 2 meses."
+            ? "Menor o igual al 20%: Este proceso comprende solo la Etapa 1, y toma aproximadamente 2 meses. El tipo y porcentaje de cambio curricular determinan los componentes del costo."
             : "";
     const esMenor = proceso.value === "menor";
     const habilitarSedes = proceso.value === "mayor";
     costoVisita.value = proceso.value === "mayor" ? "$12,500.00" : "$0.00";
     costoBase2.value = costoBase2.defaultValue;
+    costoSedes.textContent = "$ 0.00";
     actualizarCostosTotales();
     nivelAcademico.disabled = !esMenor;
     nivelAcademico2.disabled = proceso.value !== "mayor";
@@ -210,6 +223,7 @@ otraConsulta.addEventListener("click", () => {
     costoBase.textContent = "";
     costoEtapa1.value = costoEtapa1.defaultValue;
     costoVisita.value = "$0.00";
+    costoSedes.textContent = "$ 0.00";
     tipo.replaceChildren(crearPlaceholder("-- Selecciona Tipo de Proceso --"));
     nivelAcademico.value = "";
     nivelAcademico.disabled = true;

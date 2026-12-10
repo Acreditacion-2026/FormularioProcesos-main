@@ -61,7 +61,7 @@
                             <select id="proceso" name="proceso">
                                 <option value="" disabled selected hidden>Selecciona una opción</option>
                                 <option value="mayor">Mayor del 20%</option>
-                                <option value="menor">Menor del 20%</option>
+                                <option value="menor">Menor o igual al 20%</option>
                             </select>
                         </div>
                         <div class="campo">
@@ -69,6 +69,10 @@
                             <select id="tipo" name="tipo">
                                 <option value="" disabled selected hidden>Selecciona una opción</option>
                             </select>
+                        </div>
+                        <div class="etapa1-info">
+                            <p class="mensaje-info"><span aria-hidden="true">i</span><span><span id="codigo-proceso" aria-live="polite"></span></span></p>
+                            <p class="costo-base"><strong>Costo base:</strong> <span id="costo-base-proceso" aria-live="polite"></span></p>
                         </div>
                         <div class="campo">
                             <label for="nivelAcademico">Nivel académico del programa</label>
@@ -88,9 +92,6 @@
                         </div>
                     </div>
 
-                    <p class="mensaje-info"><span aria-hidden="true">i</span><span><span id="codigo-proceso" aria-live="polite"></span> El tipo y porcentaje de cambio curricular determinan los componentes del costo y las etapas incluidas.</span></p>
-                    <p class="costo-base"><strong>Costo base:</strong> <span id="costo-base-proceso" aria-live="polite"></span></p>
-
                     <fieldset class="campo sedes" disabled>
                         <legend>Si el programa contempla algún nivel de presencialidad, seleccione la(s) sede(s) correspondiente(s). Si es exclusivamente a distancia, marque únicamente «A Distancia»</legend>
                         <label class="sede-opcion" for="sede-arequipa">
@@ -109,6 +110,7 @@
                             <input type="checkbox" id="sede-distancia" name="distancia" value="distancia"> A Distancia
                         </label>
                     </fieldset>
+                    <p class="costo-sedes"><strong>Costo sede(s):</strong> <span id="costo-sedes" aria-live="polite">$ 0.00</span></p>
                 </section>
 
                 <section class="etapa" id="etapa-2" aria-labelledby="etapa2">
@@ -193,8 +195,8 @@
                 <div class="resumen-total">
                     <span>Costo total estimado</span>
                     <div class="total-values">
-                        <label for="total-dolares">US$<input type="text" id="total-dolares" value="$ 0.00" readonly></label>
-                        <label for="total-soles">S/<input type="text" id="total-soles" value="S/ 0.00" readonly></label>
+                        <label for="total-dolares">USD<input type="text" id="total-dolares" value="0.00" readonly></label>
+                        <label for="total-soles">PEN<input type="text" id="total-soles" value="0.00" readonly></label>
                     </div>
                 </div>
                 <p class="mensaje-info"><span aria-hidden="true">i</span><span>Los montos son referenciales y corresponden a una estimación del costo del proceso.</span></p>

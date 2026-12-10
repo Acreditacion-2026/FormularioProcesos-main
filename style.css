@@ -326,6 +326,24 @@ input[readonly] {
     font-size: 0.74rem;
 }
 
+.etapa1-info {
+    grid-column: 1 / -1;
+}
+
+.etapa1-info .mensaje-info {
+    margin-top: 0;
+}
+
+.etapa1-info .costo-base {
+    margin-bottom: 0;
+}
+
+.costo-sedes {
+    margin: 8px 0 0;
+    color: var(--navy);
+    font-size: 0.74rem;
+}
+
 .sedes {
     display: flex;
     flex-wrap: wrap;
